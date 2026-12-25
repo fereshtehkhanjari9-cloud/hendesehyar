@@ -1,4 +1,4 @@
-const CACHE_NAME = "hendesehyar-v1";
+const CACHE_NAME = "hendesehyar-v2";
 
 const FILES_TO_CACHE = [
     "./",
