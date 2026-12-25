@@ -31,7 +31,7 @@
             
     <h2>بخش های آموزشی هندسه</h2>
 
-    <button class="btn-learn" onclick="goTo('learn')">◆ آموزش درس</button>
+      <button class="btn-learn" onclick="goTo('learn')">◆ آموزش درس</button>
 
     <button class="btn-examples" onclick="goTo('examples')">✎ مثال‌های حل‌شده</button>
     
@@ -39,12 +39,7 @@
     
     <button class="btn-quiz" onclick="goTo('quiz')">★ آزمون پایانی</button>
     
-    
-  
-    
-    
-       
-
+                
     
 </section>
 <section class="content-box" id="learn">
@@ -296,18 +291,19 @@ id="exam">
         }
         
         function goHome() {
-        
-            document.querySelector(".welcome").style.display = "block";
-            document.querySelector(".lessons").style.display = "block";
-        
-            let sections = document.querySelectorAll(".content-box");
-        
-            sections.forEach(function(section) {
-                section.style.display = "none";
-            });
-        
-            window.scrollTo(0, 0);
-        }
+    document.querySelector(".welcome").style.display = "block";
+    document.querySelector(".lessons").style.display = "block";
+
+    let sections = document.querySelectorAll(".content-box");
+
+    sections.forEach(function(section) {
+        section.style.display = "none";
+    });
+
+    window.scrollTo(0, 0);
+}
+
+
         
         function checkPractice() {
 

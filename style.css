@@ -8,7 +8,9 @@ body {
     margin: 0;
     padding: 10px;
     background: linear-gradient(135deg, #e8efff, #f4eaff);
-    color: #34345b;
+    color: #202044;
+
+
     line-height: 1.5;
 }
 
@@ -38,8 +40,10 @@ main {
 }
 
 .welcome,
-.lessons,
+
 .content-box {
+    display: none;
+        
     background: white;
     padding: 25px;
     margin: 20px 0;
@@ -57,11 +61,15 @@ main {
 }
 
 h2 {
-    color: #596bc3;
+    color: #34458f;
 }
 
 h3 {
-    color: #8059b5;
+    color: #4d1d91;
+}
+p {
+    color: #292943;
+    line-height: 1.8;
 }
 
 button {
