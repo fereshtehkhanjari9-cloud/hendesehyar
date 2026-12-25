@@ -1,4 +1,4 @@
-const CACHE_NAME = "hendesehyar-v2";
+const CACHE_NAME = "hendesehyar-v3";
 
 const FILES_TO_CACHE = [
     "./",
@@ -15,15 +15,46 @@ self.addEventListener("install", function(event) {
             return cache.addAll(FILES_TO_CACHE);
         })
     );
+    self.skipWaiting();
 });
 
-self.addEventListener("fetch", function(event) {
-    event.respondWith(
-        caches.match(event.request).then(function(response) {
-            return response || fetch(event.request);
+self.addEventListener("activate", function(event) {
+    event.waitUntil(
+        caches.keys().then(function(cacheNames) {
+            return Promise.all(
+                cacheNames.map(function(name) {
+                    if (name !== CACHE_NAME) {
+                        return caches.delete(name);
+                    }
+                })
+            );
+        }).then(function() {
+            return self.clients.claim();
         })
     );
 });
+
+self.addEventListener("fetch", function(event) {
+    if (event.request.method !== "GET") return;
+
+    event.respondWith(
+        fetch(event.request).then(function(response) {
+            if (response.ok) {
+                const copy = response.clone();
+                caches.open(CACHE_NAME).then(function(cache) {
+                    cache.put(event.request, copy);
+                });
+            }
+            return response;
+        }).catch(function() {
+            return caches.match(event.request);
+        })
+    );
+});
+
+
+
+
 
 
 
